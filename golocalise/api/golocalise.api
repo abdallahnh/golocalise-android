@@ -1,0 +1,359 @@
+public final class com/golocalise/sdk/AndroidResourcesBundledTranslations : com/golocalise/sdk/BundledTranslationAdapter {
+	public fun <init> (Landroid/content/res/Resources;Ljava/util/Map;)V
+	public fun translation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/AndroidStringsKt {
+	public static final fun androidQuantityString (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun androidQuantityString (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun androidString (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+	public static final fun androidString (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class com/golocalise/sdk/BundledPluralTranslationAdapter : com/golocalise/sdk/BundledTranslationAdapter {
+	public abstract fun pluralTranslation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/golocalise/sdk/OtaPluralMessage;
+}
+
+public abstract interface class com/golocalise/sdk/BundledTranslationAdapter {
+	public abstract fun translation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/ExportedBundledTranslations : com/golocalise/sdk/BundledTranslationAdapter {
+	public static final field Companion Lcom/golocalise/sdk/ExportedBundledTranslations$Companion;
+	public fun <init> (Ljava/util/Map;)V
+	public static final fun fromAssets (Landroid/content/res/AssetManager;)Lcom/golocalise/sdk/ExportedBundledTranslations;
+	public static final fun fromAssets (Landroid/content/res/AssetManager;Ljava/lang/String;)Lcom/golocalise/sdk/ExportedBundledTranslations;
+	public fun translation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/ExportedBundledTranslations$Companion {
+	public final fun fromAssets (Landroid/content/res/AssetManager;)Lcom/golocalise/sdk/ExportedBundledTranslations;
+	public final fun fromAssets (Landroid/content/res/AssetManager;Ljava/lang/String;)Lcom/golocalise/sdk/ExportedBundledTranslations;
+	public static synthetic fun fromAssets$default (Lcom/golocalise/sdk/ExportedBundledTranslations$Companion;Landroid/content/res/AssetManager;Ljava/lang/String;ILjava/lang/Object;)Lcom/golocalise/sdk/ExportedBundledTranslations;
+}
+
+public final class com/golocalise/sdk/FileCacheAdapter : com/golocalise/sdk/PersistentCacheAdapter {
+	public fun <init> (Ljava/io/File;)V
+	public fun read (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun writeAtomically (Ljava/lang/String;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/golocalise/sdk/GoLocaliseClient {
+	public fun <init> (Lcom/golocalise/sdk/GoLocaliseConfiguration;)V
+	public final fun getCurrentLocale ()Ljava/lang/String;
+	public final fun getCurrentRelease ()Ljava/lang/Integer;
+	public final fun initialize (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun keys (Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun keys$default (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun namespaces ()Ljava/util/List;
+	public final fun pluralTranslations (Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun pluralTranslations$default (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun refresh (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setLocale (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun setLocale$default (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun supportedLocales (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun translation (Ljava/lang/String;Ljava/lang/String;DLjava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public final fun translation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun translation (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun translation$default (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;Ljava/lang/String;DLjava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun translation$default (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun translation$default (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun translations (Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun translations$default (Lcom/golocalise/sdk/GoLocaliseClient;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class com/golocalise/sdk/GoLocaliseConfiguration {
+	public fun <init> (Ljava/net/URL;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLcom/golocalise/sdk/OtaTransport;Lcom/golocalise/sdk/PersistentCacheAdapter;Lcom/golocalise/sdk/BundledTranslationAdapter;)V
+	public synthetic fun <init> (Ljava/net/URL;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLcom/golocalise/sdk/OtaTransport;Lcom/golocalise/sdk/PersistentCacheAdapter;Lcom/golocalise/sdk/BundledTranslationAdapter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/net/URL;
+	public final fun component10 ()Lcom/golocalise/sdk/BundledTranslationAdapter;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()I
+	public final fun component7 ()Z
+	public final fun component8 ()Lcom/golocalise/sdk/OtaTransport;
+	public final fun component9 ()Lcom/golocalise/sdk/PersistentCacheAdapter;
+	public final fun copy (Ljava/net/URL;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLcom/golocalise/sdk/OtaTransport;Lcom/golocalise/sdk/PersistentCacheAdapter;Lcom/golocalise/sdk/BundledTranslationAdapter;)Lcom/golocalise/sdk/GoLocaliseConfiguration;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/GoLocaliseConfiguration;Ljava/net/URL;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLcom/golocalise/sdk/OtaTransport;Lcom/golocalise/sdk/PersistentCacheAdapter;Lcom/golocalise/sdk/BundledTranslationAdapter;ILjava/lang/Object;)Lcom/golocalise/sdk/GoLocaliseConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseUrl ()Ljava/net/URL;
+	public final fun getBundled ()Lcom/golocalise/sdk/BundledTranslationAdapter;
+	public final fun getCache ()Lcom/golocalise/sdk/PersistentCacheAdapter;
+	public final fun getEnvironment ()Ljava/lang/String;
+	public final fun getLocale ()Ljava/lang/String;
+	public final fun getProjectId ()Ljava/lang/String;
+	public final fun getRefreshOnInitialize ()Z
+	public final fun getTimeoutMillis ()I
+	public final fun getToken ()Ljava/lang/String;
+	public final fun getTransport ()Lcom/golocalise/sdk/OtaTransport;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/ManifestLocale {
+	public static final field Companion Lcom/golocalise/sdk/ManifestLocale$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;I)Lcom/golocalise/sdk/ManifestLocale;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/ManifestLocale;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lcom/golocalise/sdk/ManifestLocale;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHash ()Ljava/lang/String;
+	public final fun getSize ()I
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/golocalise/sdk/ManifestLocale$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/golocalise/sdk/ManifestLocale$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/golocalise/sdk/ManifestLocale;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/golocalise/sdk/ManifestLocale;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/golocalise/sdk/ManifestLocale$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/golocalise/sdk/MapBundledTranslations : com/golocalise/sdk/BundledTranslationAdapter {
+	public fun <init> (Ljava/util/Map;)V
+	public fun translation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/MemoryCacheAdapter : com/golocalise/sdk/PersistentCacheAdapter {
+	public fun <init> ()V
+	public fun read (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun writeAtomically (Ljava/lang/String;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/golocalise/sdk/OtaArtifact {
+	public static final field Companion Lcom/golocalise/sdk/OtaArtifact$Companion;
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;)Lcom/golocalise/sdk/OtaArtifact;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/OtaArtifact;ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lcom/golocalise/sdk/OtaArtifact;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnvironment ()Ljava/lang/String;
+	public final fun getLocale ()Ljava/lang/String;
+	public final fun getNamespaces ()Ljava/util/Map;
+	public final fun getPluralMessages ()Ljava/util/Map;
+	public final fun getProjectId ()Ljava/lang/String;
+	public final fun getProtocolVersion ()I
+	public final fun getRelease ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/OtaArtifact$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/golocalise/sdk/OtaArtifactSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/golocalise/sdk/OtaArtifactSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/golocalise/sdk/OtaArtifact;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/golocalise/sdk/OtaArtifact;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/golocalise/sdk/OtaHttpResponse {
+	public fun <init> (ILjava/util/Map;[B)V
+	public synthetic fun <init> (ILjava/util/Map;[BILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()[B
+	public final fun copy (ILjava/util/Map;[B)Lcom/golocalise/sdk/OtaHttpResponse;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/OtaHttpResponse;ILjava/util/Map;[BILjava/lang/Object;)Lcom/golocalise/sdk/OtaHttpResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()[B
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/OtaManifest {
+	public static final field Companion Lcom/golocalise/sdk/OtaManifest$Companion;
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;)Lcom/golocalise/sdk/OtaManifest;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/OtaManifest;ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/golocalise/sdk/OtaManifest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnvironment ()Ljava/lang/String;
+	public final fun getGeneratedAt ()Ljava/lang/String;
+	public final fun getLocales ()Ljava/util/Map;
+	public final fun getProjectId ()Ljava/lang/String;
+	public final fun getProtocolVersion ()I
+	public final fun getRelease ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/golocalise/sdk/OtaManifest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/golocalise/sdk/OtaManifest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/golocalise/sdk/OtaManifest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/golocalise/sdk/OtaManifest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/golocalise/sdk/OtaManifest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/golocalise/sdk/OtaPluralMessage {
+	public static final field Companion Lcom/golocalise/sdk/OtaPluralMessage$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lcom/golocalise/sdk/OtaPluralMessage;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/OtaPluralMessage;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/golocalise/sdk/OtaPluralMessage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getForms ()Ljava/util/Map;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getVariable ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/golocalise/sdk/OtaPluralMessage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/golocalise/sdk/OtaPluralMessage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/golocalise/sdk/OtaPluralMessage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/golocalise/sdk/OtaPluralMessage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/golocalise/sdk/OtaPluralMessage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/golocalise/sdk/OtaTransport {
+	public abstract fun get (Ljava/net/URL;Ljava/util/Map;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/golocalise/sdk/PersistentCacheAdapter {
+	public abstract fun read (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun writeAtomically (Ljava/lang/String;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/golocalise/sdk/PersistentCacheAdapter$DefaultImpls {
+	public static fun remove (Lcom/golocalise/sdk/PersistentCacheAdapter;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/golocalise/sdk/PluralTranslationEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lcom/golocalise/sdk/PluralTranslationEntry;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/PluralTranslationEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/golocalise/sdk/PluralTranslationEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getForms ()Ljava/util/Map;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getNamespace ()Ljava/lang/String;
+	public final fun getVariable ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/ProtocolKt {
+	public static final field GOLOCALISE_PROTOCOL_VERSION I
+}
+
+public abstract interface class com/golocalise/sdk/RefreshResult {
+}
+
+public final class com/golocalise/sdk/RefreshResult$Disabled : com/golocalise/sdk/RefreshResult {
+	public static final field INSTANCE Lcom/golocalise/sdk/RefreshResult$Disabled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/RefreshResult$Failed : com/golocalise/sdk/RefreshResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/golocalise/sdk/RefreshResult$Failed;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/RefreshResult$Failed;Ljava/lang/String;ILjava/lang/Object;)Lcom/golocalise/sdk/RefreshResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/RefreshResult$Unchanged : com/golocalise/sdk/RefreshResult {
+	public fun <init> (Ljava/lang/Integer;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/Integer;)Lcom/golocalise/sdk/RefreshResult$Unchanged;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/RefreshResult$Unchanged;Ljava/lang/Integer;ILjava/lang/Object;)Lcom/golocalise/sdk/RefreshResult$Unchanged;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRelease ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/RefreshResult$Updated : com/golocalise/sdk/RefreshResult {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/golocalise/sdk/RefreshResult$Updated;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/RefreshResult$Updated;IILjava/lang/Object;)Lcom/golocalise/sdk/RefreshResult$Updated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRelease ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/TranslationEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/golocalise/sdk/TranslationEntry;
+	public static synthetic fun copy$default (Lcom/golocalise/sdk/TranslationEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/golocalise/sdk/TranslationEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getNamespace ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/golocalise/sdk/UrlConnectionTransport : com/golocalise/sdk/OtaTransport {
+	public fun <init> ()V
+	public fun get (Ljava/net/URL;Ljava/util/Map;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

@@ -25,6 +25,14 @@ public fun interface OtaTransport {
 public interface PersistentCacheAdapter {
   public suspend fun read(key: String): ByteArray?
   public suspend fun writeAtomically(key: String, data: ByteArray)
+
+  /**
+   * Forgets the saved value, e.g. when the project turned OTA off. The default, for adapters
+   * written before this existed, saves an empty value, which reads back as no saved release.
+   */
+  public suspend fun remove(key: String) {
+    writeAtomically(key, ByteArray(0))
+  }
 }
 
 public fun interface BundledTranslationAdapter {
@@ -66,6 +74,7 @@ public class MemoryCacheAdapter : PersistentCacheAdapter {
   private val values = ConcurrentHashMap<String, ByteArray>()
   override suspend fun read(key: String): ByteArray? = values[key]?.copyOf()
   override suspend fun writeAtomically(key: String, data: ByteArray) { values[key] = data.copyOf() }
+  override suspend fun remove(key: String) { values.remove(key) }
 }
 
 public class FileCacheAdapter(private val directory: File) : PersistentCacheAdapter {
@@ -85,6 +94,11 @@ public class FileCacheAdapter(private val directory: File) : PersistentCacheAdap
         StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING,
       )
     } finally { temporary.delete() }
+  }
+
+  override suspend fun remove(key: String): Unit = withContext(Dispatchers.IO) {
+    file(key).delete()
+    Unit
   }
 
   private fun file(key: String): File = File(directory, "${key.sha256()}.json")

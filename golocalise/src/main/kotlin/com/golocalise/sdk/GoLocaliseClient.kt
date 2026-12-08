@@ -12,6 +12,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 public data class GoLocaliseConfiguration(
   val baseUrl: URL,
@@ -42,11 +45,28 @@ public class GoLocaliseClient(private val configuration: GoLocaliseConfiguration
   private val refreshMutex = Mutex()
   private val stateLock = Any()
   private val json = Json { ignoreUnknownKeys = false }
+  private val lenientJson = Json { ignoreUnknownKeys = true }
   private var activeLocale: String = canonicalLocale(configuration.locale)
   private var state: CacheEnvelope? = null
 
   public val currentLocale: String get() = synchronized(stateLock) { activeLocale }
   public val currentRelease: Int? get() = synchronized(stateLock) { state?.manifest?.release }
+
+  // androidString() results for the release in `state`; cleared when the release changes.
+  private var androidStringsArtifact: OtaArtifact? = null
+  private val androidStrings = HashMap<String, String?>()
+
+  /** [resolve]'s answer for the current release, remembered under [cacheKey] until the release changes. */
+  internal fun cachedForRelease(cacheKey: String, resolve: (OtaArtifact) -> String?): String? =
+    synchronized(stateLock) {
+      val artifact = state?.artifact ?: return null
+      if (androidStringsArtifact !== artifact) {
+        androidStrings.clear()
+        androidStringsArtifact = artifact
+      }
+      if (androidStrings.containsKey(cacheKey)) return androidStrings[cacheKey]
+      resolve(artifact).also { androidStrings[cacheKey] = it }
+    }
 
   public suspend fun initialize(): RefreshResult {
     loadCache(currentLocale)
@@ -63,6 +83,12 @@ public class GoLocaliseClient(private val configuration: GoLocaliseConfiguration
       )
       if (manifestResponse.status == HttpURLConnection.HTTP_NOT_MODIFIED) {
         return@withLock RefreshResult.Unchanged(previous?.manifest?.release)
+      }
+      if (isOtaDisabled(manifestResponse)) {
+        // Turned off on purpose: forget the saved release so the app shows its bundled text.
+        runCatching { configuration.cache.remove(cacheKey(locale)) }
+        synchronized(stateLock) { if (activeLocale == locale) state = null }
+        return@withLock RefreshResult.Disabled
       }
       requireSuccess(manifestResponse, "manifest")
       val manifest = decode<OtaManifest>(manifestResponse.body)
@@ -153,6 +179,18 @@ public class GoLocaliseClient(private val configuration: GoLocaliseConfiguration
     val names = namespace?.let { listOf(it) } ?: state?.artifact?.namespaces?.keys.orEmpty()
     names.flatMap { name -> state?.artifact?.namespaces?.get(name).orEmpty().map { (key, value) -> TranslationEntry(key, name, value) } }
       .sortedWith(compareBy({ it.namespace }, { it.key }))
+  }
+
+  /**
+   * The release's plural messages as written in GoLocalise (`{count}`/`{0}` placeholders, one text per
+   * plural form), for apps that read plurals through their own resources (Compose Multiplatform).
+   */
+  public fun pluralTranslations(namespace: String? = null): List<PluralTranslationEntry> = synchronized(stateLock) {
+    val plurals = state?.artifact?.pluralMessages.orEmpty()
+    val names = namespace?.let { listOf(it) } ?: plurals.keys
+    names.flatMap { name ->
+      plurals[name].orEmpty().map { (key, plural) -> PluralTranslationEntry(key, name, plural.variable, plural.forms) }
+    }.sortedWith(compareBy({ it.namespace }, { it.key }))
   }
 
   public suspend fun supportedLocales(): List<String> {
@@ -255,6 +293,14 @@ public class GoLocaliseClient(private val configuration: GoLocaliseConfiguration
     etag?.let { put("If-None-Match", it) }
   }
 
+  private fun isOtaDisabled(response: OtaHttpResponse): Boolean {
+    if (response.status != HttpURLConnection.HTTP_GONE) return false
+    return runCatching {
+      lenientJson.parseToJsonElement(response.body.decodeToString())
+        .jsonObject["code"]?.jsonPrimitive?.contentOrNull == OTA_DISABLED_CODE
+    }.getOrDefault(false)
+  }
+
   private fun requireSuccess(response: OtaHttpResponse, resource: String) {
     if (response.status !in 200..299) invalid("$resource request failed with HTTP ${response.status}")
   }
@@ -278,6 +324,15 @@ public class GoLocaliseClient(private val configuration: GoLocaliseConfiguration
 }
 
 public data class TranslationEntry(val key: String, val namespace: String, val value: String)
+
+public data class PluralTranslationEntry(
+  val key: String,
+  val namespace: String,
+  /** The count's placeholder name (`count` in `{count} days`). */
+  val variable: String,
+  /** Text per plural form: `zero`, `one`, `two`, `few`, `many`, `other`. */
+  val forms: Map<String, String>,
+)
 
 private fun pluralCategory(locale: String, count: Double): String {
   val language = locale.replace('_', '-').substringBefore('-').lowercase(Locale.ROOT)

@@ -132,4 +132,14 @@ public sealed interface RefreshResult {
   public data class Updated(val release: Int) : RefreshResult
   public data class Unchanged(val release: Int?) : RefreshResult
   public data class Failed(val message: String) : RefreshResult
+
+  /**
+   * The project turned OTA off in GoLocalise (HTTP 410, code `ota_disabled`). The client dropped
+   * the text it had saved for this locale, so lookups use the bundled text until OTA is turned on
+   * again and a later refresh downloads a release.
+   */
+  public data object Disabled : RefreshResult
 }
+
+/** Code in the body of the 410 GoLocalise answers while a project's OTA is turned off. */
+internal const val OTA_DISABLED_CODE: String = "ota_disabled"

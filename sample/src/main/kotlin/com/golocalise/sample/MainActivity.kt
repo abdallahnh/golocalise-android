@@ -82,6 +82,7 @@ private fun DemoScreen(clientResult: Result<GoLocaliseClient>) {
     is RefreshResult.Updated -> "Updated to release ${result.release}"
     is RefreshResult.Unchanged -> "Up to date"
     is RefreshResult.Failed -> "Offline — cached translations preserved"
+    RefreshResult.Disabled -> "OTA is turned off — showing bundled text"
   }
 
   LaunchedEffect(client) {

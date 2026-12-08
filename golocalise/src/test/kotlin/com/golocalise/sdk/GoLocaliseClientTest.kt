@@ -217,6 +217,57 @@ public class GoLocaliseClientTest {
       ),
     )
     assertEquals("عنصران", client.translation(fixture.key, fixture.namespace, count = 2.0))
+    assertEquals(
+      listOf(PluralTranslationEntry(fixture.key, fixture.namespace, "count", plural.forms)),
+      client.pluralTranslations(),
+    )
+    assertEquals(emptyList<PluralTranslationEntry>(), client.pluralTranslations("other-namespace"))
+  }
+
+  @Test
+  public fun otaTurnedOffDropsSavedTextAndFallsBackToBundled(): Unit = runTest {
+    val cache = MemoryCacheAdapter()
+    val transport = QueueTransport()
+    val first = release(1, "en", fixture.englishB)
+    transport.enqueue(Stub.Response(first.manifest), Stub.Response(first.artifact))
+    val bundled = MapBundledTranslations(mapOf("en" to mapOf(fixture.namespace to mapOf(fixture.key to fixture.englishA))))
+    val client = client(transport, cache, bundled)
+    client.initialize()
+    assertEquals(fixture.englishB, client.translation(fixture.key, fixture.namespace))
+
+    val disabled = "{\"statusCode\":410,\"error\":\"Gone\",\"code\":\"ota_disabled\"}".encodeToByteArray()
+    transport.enqueue(Stub.Response(OtaHttpResponse(410, body = disabled)))
+    assertEquals(RefreshResult.Disabled, client.refresh())
+    assertEquals(null, client.currentRelease)
+    assertEquals(fixture.englishA, client.translation(fixture.key, fixture.namespace))
+
+    // The saved release is gone too: a restart without network shows bundled text.
+    val restarted = client(QueueTransport(), cache, bundled)
+    restarted.initialize()
+    assertEquals(null, restarted.currentRelease)
+    assertEquals(fixture.englishA, restarted.translation(fixture.key, fixture.namespace))
+  }
+
+  @Test
+  public fun other410KeepsLastKnownGood(): Unit = runTest {
+    val transport = QueueTransport()
+    val first = release(1, "en", fixture.englishA)
+    transport.enqueue(Stub.Response(first.manifest), Stub.Response(first.artifact))
+    val client = client(transport)
+    client.initialize()
+    transport.enqueue(Stub.Response(OtaHttpResponse(410, body = "{\"code\":\"other\"}".encodeToByteArray())))
+    assertTrue(client.refresh() is RefreshResult.Failed)
+    assertEquals(1, client.currentRelease)
+  }
+
+  @Test
+  public fun fileCacheAdapterRemove(): Unit = runTest {
+    val directory = kotlin.io.path.createTempDirectory("golocalise-remove").toFile()
+    val cache = FileCacheAdapter(directory)
+    cache.writeAtomically("k", "v".encodeToByteArray())
+    cache.remove("k")
+    assertEquals(null, cache.read("k"))
+    cache.remove("k")
   }
 
   @Test
